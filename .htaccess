@@ -1,0 +1,47 @@
+# ==============================================================
+# SW Booking - Configurazione Apache (root pubblica)
+#
+# NOTA: il blocco di riscrittura degli URL (pretty_urls) verra'
+# aggiunto insieme al front controller index.php. Qui restano
+# solo le protezioni valide fin dalla struttura del progetto.
+#
+# NGINX: questo file non viene letto. Vedi docs/ per la
+# configurazione equivalente da inserire nel server block.
+# ==============================================================
+
+# --- Disabilita l'elenco dei file nelle cartelle ---------------
+Options -Indexes
+
+# --- Protezione dei file di configurazione e documentazione ----
+<FilesMatch "^(config\.php|config\.example\.php|.*\.md|.*\.log|\.gitkeep)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# --- Header di sicurezza ---------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Content-Security-Policy: NON attiva per impostazione predefinita.
+    # Il PayPal JS SDK e gli eventuali embed di terze parti la rendono
+    # fragile sulle installazioni personalizzate. Vedi SPECIFICHE.md par. 9.
+    # Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.paypal.com https://www.paypalobjects.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'"
+</IfModule>
+
+# --- Protezione del file di configurazione (doppia barriera) ---
+<Files "config.php">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</Files>

@@ -1,0 +1,763 @@
+/* ==============================================================
+   SW Booking - Pannello amministrativo
+
+   Tutte le classi hanno prefisso swb-: il software puo' essere
+   installato in una sottocartella di un sito esistente, e il
+   conflitto di nomi e' una certezza, non un rischio.
+
+   Nessuno stile in linea nell'HTML. Mobile first: la regola base e'
+   quella per schermo stretto, le media query aggiungono.
+
+   NOTA: Bootstrap 5 non e' incluso nel pacchetto (e' di terze parti
+   e va scaricato in assets/css/bootstrap.min.css). Questo foglio e'
+   autosufficiente per accesso e dashboard: se Bootstrap viene
+   aggiunto, si sovrappone senza conflitti grazie al prefisso.
+   ============================================================== */
+
+:root {
+    --swb-testo: #1f2933;
+    --swb-testo-tenue: #647382;
+    --swb-sfondo: #f4f6f8;
+    --swb-superficie: #ffffff;
+    --swb-bordo: #dfe4e9;
+    --swb-accento: #2a6f9e;
+    --swb-accento-scuro: #235c84;
+    --swb-critico: #b3261e;
+    --swb-critico-sfondo: #fdecea;
+    --swb-avviso: #8a6100;
+    --swb-avviso-sfondo: #fff6e0;
+    --swb-ok: #1e6b46;
+    --swb-ok-sfondo: #e7f5ed;
+    --swb-info: #245a86;
+    --swb-info-sfondo: #e8f1f8;
+    --swb-raggio: 6px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--swb-sfondo);
+    color: var(--swb-testo);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+    color: var(--swb-accento);
+}
+
+/* ── Barra superiore ─────────────────────────────────────────── */
+
+.swb-bar {
+    background: var(--swb-superficie);
+    border-bottom: 1px solid var(--swb-bordo);
+}
+
+.swb-bar-inner {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+}
+
+.swb-brand {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--swb-testo);
+}
+
+.swb-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.swb-nav-link {
+    display: block;
+    padding: 0.4rem 0.7rem;
+    border-radius: var(--swb-raggio);
+    text-decoration: none;
+    color: var(--swb-testo-tenue);
+}
+
+.swb-nav-link:hover {
+    background: var(--swb-sfondo);
+    color: var(--swb-testo);
+}
+
+.swb-nav-link.is-active {
+    background: var(--swb-accento);
+    color: #fff;
+}
+
+.swb-bar-user {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.swb-user {
+    color: var(--swb-testo-tenue);
+}
+
+/* ── Contenuto ───────────────────────────────────────────────── */
+
+.swb-main {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+}
+
+.swb-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+}
+
+.swb-lead {
+    margin: 0 0 1.5rem;
+    color: var(--swb-testo-tenue);
+}
+
+.swb-footer {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--swb-testo-tenue);
+    font-size: 0.85rem;
+}
+
+/* ── Messaggi temporanei ─────────────────────────────────────── */
+
+.swb-alerts {
+    margin-bottom: 1.25rem;
+}
+
+.swb-alert {
+    margin: 0 0 0.5rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--swb-raggio);
+    border-left: 4px solid;
+}
+
+.swb-alert.is-success {
+    background: var(--swb-ok-sfondo);
+    border-color: var(--swb-ok);
+    color: var(--swb-ok);
+}
+
+.swb-alert.is-error {
+    background: var(--swb-critico-sfondo);
+    border-color: var(--swb-critico);
+    color: var(--swb-critico);
+}
+
+.swb-alert.is-warning {
+    background: var(--swb-avviso-sfondo);
+    border-color: var(--swb-avviso);
+    color: var(--swb-avviso);
+}
+
+.swb-alert.is-info {
+    background: var(--swb-info-sfondo);
+    border-color: var(--swb-info);
+    color: var(--swb-info);
+}
+
+/* ── Stato di preparazione ───────────────────────────────────── */
+
+.swb-checks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.swb-check {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.6rem;
+    background: var(--swb-superficie);
+    border: 1px solid var(--swb-bordo);
+    border-left-width: 4px;
+    border-radius: var(--swb-raggio);
+}
+
+.swb-check.is-critical {
+    border-left-color: var(--swb-critico);
+}
+
+.swb-check.is-warning {
+    border-left-color: var(--swb-avviso);
+}
+
+.swb-check.is-info {
+    border-left-color: var(--swb-info);
+}
+
+.swb-check-icon {
+    flex: none;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.swb-ready {
+    padding: 1.25rem;
+    background: var(--swb-ok-sfondo);
+    border: 1px solid var(--swb-ok);
+    border-radius: var(--swb-raggio);
+    color: var(--swb-ok);
+}
+
+.swb-ready-title {
+    margin: 0 0 0.25rem;
+    font-weight: 700;
+}
+
+.swb-ready p:last-child {
+    margin-bottom: 0;
+}
+
+/* ── Pagina di accesso ───────────────────────────────────────── */
+
+.swb-auth-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.swb-auth {
+    width: 100%;
+    max-width: 22rem;
+}
+
+.swb-auth-title {
+    margin: 0 0 1.25rem;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.swb-auth-version {
+    margin: 1.5rem 0 0;
+    color: var(--swb-testo-tenue);
+    font-size: 0.8rem;
+}
+
+/* ── Moduli ──────────────────────────────────────────────────── */
+
+.swb-form {
+    padding: 1.5rem;
+    background: var(--swb-superficie);
+    border: 1px solid var(--swb-bordo);
+    border-radius: var(--swb-raggio);
+}
+
+.swb-field {
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.swb-label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--swb-testo-tenue);
+}
+
+.swb-input {
+    display: block;
+    width: 100%;
+    /* 44 px e' la dimensione minima di un elemento toccabile:
+       sotto quella soglia gli errori su schermo tattile aumentano
+       in modo visibile. */
+    min-height: 44px;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--swb-bordo);
+    border-radius: var(--swb-raggio);
+    font: inherit;
+    color: inherit;
+    background: #fff;
+}
+
+.swb-input:focus {
+    outline: 2px solid var(--swb-accento);
+    outline-offset: 1px;
+    border-color: var(--swb-accento);
+}
+
+.swb-button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+    border: 0;
+    border-radius: var(--swb-raggio);
+    background: var(--swb-accento);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.swb-button:hover {
+    background: var(--swb-accento-scuro);
+}
+
+.swb-button:focus-visible {
+    outline: 2px solid var(--swb-testo);
+    outline-offset: 2px;
+}
+
+
+/* ── Intestazione di pagina con azione ───────────────────────── */
+
+.swb-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.swb-head-row .swb-title {
+    margin: 0;
+}
+
+.swb-link-back {
+    font-size: 0.9rem;
+}
+
+.swb-subtitle {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+}
+
+/* ── Tabelle ─────────────────────────────────────────────────── */
+
+.swb-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--swb-superficie);
+    border: 1px solid var(--swb-bordo);
+    border-radius: var(--swb-raggio);
+    overflow: hidden;
+}
+
+.swb-table th,
+.swb-table td {
+    padding: 0.7rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--swb-bordo);
+    vertical-align: middle;
+}
+
+.swb-table th {
+    background: var(--swb-sfondo);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--swb-testo-tenue);
+}
+
+.swb-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.swb-table tr.is-inactive td {
+    opacity: 0.55;
+}
+
+.swb-num {
+    text-align: right;
+}
+
+.swb-actions-col {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.swb-id,
+.swb-slug {
+    padding: 0.15em 0.4em;
+    background: var(--swb-sfondo);
+    border-radius: 3px;
+    font: 0.9em ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+.swb-id {
+    font-weight: 700;
+    color: var(--swb-accento);
+}
+
+.swb-missing {
+    color: var(--swb-critico);
+    font-size: 0.9em;
+}
+
+/* ── Stato ───────────────────────────────────────────────────── */
+
+.swb-badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.swb-badge.is-on {
+    background: var(--swb-ok-sfondo);
+    color: var(--swb-ok);
+}
+
+.swb-badge.is-off {
+    background: var(--swb-sfondo);
+    color: var(--swb-testo-tenue);
+}
+
+
+.swb-badge.is-warn {
+    background: var(--swb-avviso-sfondo);
+    color: var(--swb-avviso);
+}
+
+/* ── Azioni di riga ──────────────────────────────────────────── */
+
+.swb-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    white-space: nowrap;
+}
+
+.swb-inline-form {
+    display: inline;
+    margin: 0;
+}
+
+/* Un pulsante che agisce come collegamento: serve perche' ogni
+   azione che modifica dati deve viaggiare in POST con il token,
+   e un <a> non puo' farlo. */
+.swb-link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--swb-accento);
+    font: inherit;
+    font-size: 0.95rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.swb-link-button:hover {
+    color: var(--swb-accento-scuro);
+}
+
+.swb-link-button.is-danger {
+    color: var(--swb-critico);
+}
+
+/* ── Elenco vuoto ────────────────────────────────────────────── */
+
+.swb-empty {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    background: var(--swb-superficie);
+    border: 1px dashed var(--swb-bordo);
+    border-radius: var(--swb-raggio);
+    color: var(--swb-testo-tenue);
+}
+
+.swb-empty .swb-button {
+    margin-top: 0.5rem;
+}
+
+/* ── Moduli ──────────────────────────────────────────────────── */
+
+.swb-form-wide {
+    max-width: 42rem;
+}
+
+.swb-field-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+}
+
+.swb-field-row > .swb-field {
+    flex: 1 1 12rem;
+}
+
+.swb-check-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.swb-check-label input {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.swb-hint {
+    margin: 0.3rem 0 0;
+    color: var(--swb-testo-tenue);
+    font-size: 0.85rem;
+}
+
+.swb-error {
+    margin: 0.3rem 0 0;
+    color: var(--swb-critico);
+    font-size: 0.85rem;
+}
+
+.swb-input.is-invalid {
+    border-color: var(--swb-critico);
+}
+
+.swb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.swb-button.is-quiet {
+    background: var(--swb-testo-tenue);
+}
+
+/* ── Codice da copiare ───────────────────────────────────────── */
+
+.swb-embed-help {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    background: var(--swb-superficie);
+    border: 1px solid var(--swb-bordo);
+    border-radius: var(--swb-raggio);
+}
+
+.swb-code {
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    background: #1f2933;
+    color: #e8eaed;
+    border-radius: var(--swb-raggio);
+    font: 13px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+/* ── Schermi stretti ─────────────────────────────────────────── */
+
+@media (max-width: 40rem) {
+    /* La tabella diventa scorrevole invece di comprimersi fino a
+       rendere illeggibili i numeri. */
+    .swb-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+
+/* ── Schede di navigazione (appartamento corrente) ───────────── */
+
+.swb-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--swb-bordo);
+}
+
+.swb-tab {
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--swb-raggio) var(--swb-raggio) 0 0;
+    text-decoration: none;
+    color: var(--swb-testo-tenue);
+    border: 1px solid transparent;
+    border-bottom: 0;
+    margin-bottom: -1px;
+}
+
+.swb-tab:hover {
+    color: var(--swb-testo);
+    background: var(--swb-sfondo);
+}
+
+.swb-tab.is-active {
+    background: var(--swb-superficie);
+    border-color: var(--swb-bordo);
+    color: var(--swb-testo);
+    font-weight: 600;
+}
+
+/* ── Nota esplicativa in coda a una pagina ───────────────────── */
+
+.swb-note {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    background: var(--swb-superficie);
+    border: 1px solid var(--swb-bordo);
+    border-radius: var(--swb-raggio);
+}
+
+.swb-note p:last-child {
+    margin-bottom: 0;
+}
+
+.swb-hint-inline {
+    color: var(--swb-testo-tenue);
+}
+
+
+.swb-textarea {
+    min-height: 6rem;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+
+.swb-sep {
+    margin: 1.75rem 0 1.25rem;
+    border: 0;
+    border-top: 1px solid var(--swb-bordo);
+}
+
+
+.swb-gcal-error {
+    display: inline-block;
+    max-width: 16rem;
+    color: var(--swb-critico);
+    font-size: 0.8rem;
+    line-height: 1.3;
+}
+
+.swb-gcal-id {
+    font-size: 0.75rem;
+    word-break: break-all;
+}
+
+/* ── Schermi larghi ──────────────────────────────────────────── */
+
+@media (min-width: 48rem) {
+    .swb-main {
+        padding-top: 2rem;
+    }
+
+    .swb-title {
+        font-size: 1.75rem;
+    }
+}
+
+/* ── Gruppi di prezzo ────────────────────────────────────────── */
+
+.swb-group {
+    margin-bottom: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--swb-superficie);
+    border: 1px solid var(--swb-bordo);
+    border-radius: var(--swb-raggio);
+}
+
+.swb-group.is-inactive {
+    opacity: 0.6;
+}
+
+.swb-group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.swb-group-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--swb-accento);
+}
+
+.swb-group-label {
+    margin-left: 0.5rem;
+    color: var(--swb-testo-tenue);
+}
+
+.swb-group-meta {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--swb-testo-tenue);
+}
+
+.swb-periods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.swb-periods li {
+    padding: 0.25rem 0.6rem;
+    background: var(--swb-sfondo);
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+/* ── Righe di periodo nei moduli ─────────────────────────────── */
+
+.swb-periods-box {
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--swb-bordo);
+    border-radius: var(--swb-raggio);
+}
+
+.swb-period-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+}
+
+.swb-period-field {
+    flex: 1 1 10rem;
+    min-width: 0;
+}
+
+.swb-period-label {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.8rem;
+    color: var(--swb-testo-tenue);
+}
+
+.swb-period-row .swb-link-button {
+    /* Allineato ai campi, non alle etichette sopra. */
+    padding-bottom: 0.7rem;
+}
+
+/* ── Periodi senza prezzo ────────────────────────────────────── */
+
+.swb-gaps {
+    margin: 0.5rem 0;
+    padding-left: 1.2rem;
+}
+
+.swb-gaps li {
+    margin-bottom: 0.2rem;
+}

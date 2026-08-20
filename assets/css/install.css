@@ -1,0 +1,273 @@
+/* ==============================================================
+   SW Booking - Procedura di installazione
+
+   Foglio autonomo: la pagina deve essere leggibile su un sito che
+   non ha ancora nulla, nemmeno Bootstrap scaricato.
+
+   Tutte le classi hanno prefisso swb-.
+   ============================================================== */
+
+:root {
+    --swb-testo: #1f2933;
+    --swb-testo-tenue: #647382;
+    --swb-sfondo: #f4f6f8;
+    --swb-superficie: #ffffff;
+    --swb-bordo: #dfe4e9;
+    --swb-accento: #2a6f9e;
+    --swb-accento-scuro: #235c84;
+    --swb-ok: #1e6b46;
+    --swb-avviso: #8a6100;
+    --swb-avviso-sfondo: #fff6e0;
+    --swb-errore: #b3261e;
+    --swb-errore-sfondo: #fdecea;
+    --swb-raggio: 6px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--swb-sfondo);
+    color: var(--swb-testo);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+code {
+    padding: 0.1em 0.3em;
+    background: var(--swb-sfondo);
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+/* ── Impianto ────────────────────────────────────────────────── */
+
+.swb-wrap {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+
+.swb-head {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.swb-logo {
+    margin: 0;
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+}
+
+.swb-step {
+    margin: 0.25rem 0 0;
+    color: var(--swb-testo-tenue);
+    font-size: 0.9rem;
+}
+
+.swb-progress {
+    display: flex;
+    gap: 0.35rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+}
+
+.swb-progress-item {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--swb-bordo);
+}
+
+.swb-progress-item.is-done {
+    background: var(--swb-accento);
+}
+
+.swb-card {
+    padding: 1.75rem;
+    background: var(--swb-superficie);
+    border: 1px solid var(--swb-bordo);
+    border-radius: var(--swb-raggio);
+}
+
+.swb-title {
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+}
+
+.swb-subtitle {
+    margin: 2rem 0 0.5rem;
+    font-size: 1.05rem;
+}
+
+.swb-version {
+    margin: 1.5rem 0 0;
+    text-align: center;
+    color: var(--swb-testo-tenue);
+    font-size: 0.8rem;
+}
+
+/* ── Requisiti ───────────────────────────────────────────────── */
+
+.swb-checks {
+    margin: 1.25rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.swb-check {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--swb-bordo);
+}
+
+.swb-check:last-child {
+    border-bottom: 0;
+}
+
+.swb-check-icon {
+    flex: none;
+    width: 1.2rem;
+    font-weight: 700;
+}
+
+.swb-check.is-ok .swb-check-icon {
+    color: var(--swb-ok);
+}
+
+.swb-check.is-warning .swb-check-icon {
+    color: var(--swb-avviso);
+}
+
+.swb-check.is-error .swb-check-icon {
+    color: var(--swb-errore);
+}
+
+.swb-detail {
+    color: var(--swb-testo-tenue);
+    font-size: 0.9rem;
+}
+
+/* ── Messaggi ────────────────────────────────────────────────── */
+
+.swb-alert {
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+    border-radius: var(--swb-raggio);
+    border-left: 4px solid;
+}
+
+.swb-alert.is-error {
+    background: var(--swb-errore-sfondo);
+    border-color: var(--swb-errore);
+    color: var(--swb-errore);
+}
+
+.swb-alert.is-warning {
+    background: var(--swb-avviso-sfondo);
+    border-color: var(--swb-avviso);
+    color: var(--swb-avviso);
+}
+
+.swb-code {
+    padding: 1rem;
+    overflow-x: auto;
+    background: #1f2933;
+    color: #e8eaed;
+    border-radius: var(--swb-raggio);
+    font: 13px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+/* ── Moduli ──────────────────────────────────────────────────── */
+
+.swb-field {
+    margin-bottom: 1.1rem;
+}
+
+.swb-label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.swb-input {
+    display: block;
+    width: 100%;
+    /* 44 px: dimensione minima di un elemento toccabile. */
+    min-height: 44px;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--swb-bordo);
+    border-radius: var(--swb-raggio);
+    font: inherit;
+    color: inherit;
+    background: #fff;
+}
+
+.swb-input:focus {
+    outline: 2px solid var(--swb-accento);
+    outline-offset: 1px;
+    border-color: var(--swb-accento);
+}
+
+.swb-input.is-invalid {
+    border-color: var(--swb-errore);
+}
+
+.swb-hint {
+    margin: 0.3rem 0 0;
+    color: var(--swb-testo-tenue);
+    font-size: 0.85rem;
+}
+
+.swb-error {
+    margin: 0.3rem 0 0;
+    color: var(--swb-errore);
+    font-size: 0.85rem;
+}
+
+.swb-actions {
+    margin-top: 1.5rem;
+}
+
+.swb-button {
+    display: inline-block;
+    min-height: 44px;
+    padding: 0.65rem 1.4rem;
+    border: 0;
+    border-radius: var(--swb-raggio);
+    background: var(--swb-accento);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.swb-button:hover {
+    background: var(--swb-accento-scuro);
+}
+
+.swb-button:focus-visible {
+    outline: 2px solid var(--swb-testo);
+    outline-offset: 2px;
+}
+
+.swb-button.is-quiet {
+    background: var(--swb-testo-tenue);
+}
+
+.swb-next {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--swb-testo-tenue);
+}
+
+.swb-next li {
+    margin-bottom: 0.35rem;
+}

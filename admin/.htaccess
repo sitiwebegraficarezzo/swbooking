@@ -1,0 +1,13 @@
+# ==============================================================
+# SW Booking - Pannello amministrativo
+#
+# Questa cartella DEVE essere pubblica: contiene la pagina di
+# login. La protezione dei contenuti e' applicativa (Auth), non
+# a livello di server.
+#
+# NOTA: chi volesse aggiungere un ulteriore livello di
+# protezione puo' usare l'autenticazione HTTP di base del
+# proprio hosting. Non e' previsto dal software.
+# ==============================================================
+
+Options -Indexes

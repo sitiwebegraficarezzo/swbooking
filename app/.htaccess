@@ -1,0 +1,22 @@
+# ==============================================================
+# SW Booking - Blocco totale dell'accesso via web
+#
+# Questa cartella contiene il codice applicativo e non deve MAI
+# essere raggiungibile dal browser.
+#
+# Protezione a tre livelli (SPECIFICHE.md par. 2.2):
+#   1. questo .htaccess          <-- Apache
+#   2. index.html vuoto          <-- fallback se .htaccess ignorato
+#   3. costante SWB nei file PHP <-- ultima barriera, sempre attiva
+#
+# Su NGINX il livello 1 non funziona: l'installer lo rileva e
+# mostra la configurazione da inserire nel server block.
+# ==============================================================
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

@@ -1,0 +1,646 @@
+/* ==============================================================
+   SW Booking - Embed di singolo appartamento
+
+   Caricato dentro la pagina del sito ospite. Ogni regola e' scoped
+   sotto .swb-embed e usa il prefisso swb-, per non toccare lo stile
+   del sito che ospita il modulo.
+
+   Nessuna variabile globale, nessun reset che esca da .swb-embed:
+   il CSS del sito ospite non deve subire effetti collaterali.
+   ============================================================== */
+
+.swb-embed {
+    /* Isola la tipografia dal tema ospite senza imporla al resto
+       della pagina. */
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #1f2933;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.25rem;
+    border: 1px solid #dfe4e9;
+    border-radius: 8px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.swb-embed *,
+.swb-embed *::before,
+.swb-embed *::after {
+    box-sizing: border-box;
+}
+
+.swb-embed-head {
+    margin-bottom: 1rem;
+}
+
+.swb-embed-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.swb-embed-sub {
+    margin: 0;
+    color: #647382;
+    font-size: 0.95rem;
+}
+
+/* Contenitori del calendario, del preventivo e del form. Vuoti
+   nella 0.1; il JavaScript della 0.2 vi inserisce il contenuto. */
+.swb-embed-calendar:empty,
+.swb-embed-quote:empty,
+.swb-embed-form:empty {
+    display: none;
+}
+
+.swb-embed-note {
+    margin: 1rem 0 0;
+    padding: 0.85rem 1rem;
+    background: #e8f1f8;
+    border-left: 4px solid #245a86;
+    border-radius: 6px;
+    color: #245a86;
+    font-size: 0.92rem;
+}
+
+.swb-embed-error {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    border: 1px solid #dfe4e9;
+    border-radius: 8px;
+    background: #f4f6f8;
+    color: #647382;
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ==============================================================
+   Calendario e preventivo
+
+   Ogni regola resta sotto .swb-embed: la pagina ospite non subisce
+   effetti collaterali, e il suo tema non entra qui.
+   ============================================================== */
+
+/* Calendario sopra a tutta larghezza, preventivo sotto.
+   Con tre mesi affiancati una colonna laterale comprimerebbe il
+   calendario fino a renderlo inutilizzabile, e il preventivo si
+   legge comunque dopo aver scelto le date. */
+.swb-embed-body {
+    display: block;
+}
+
+.swb-cal {
+    width: 100%;
+}
+
+.swb-panel {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #dfe4e9;
+}
+
+/* Su schermo largo il preventivo si dispone in riga: le date da una
+   parte, gli importi dall'altra, senza allungare la pagina. */
+@media (min-width: 48rem) {
+    .swb-panel {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .swb-panel > .swb-dates {
+        flex: 0 0 16rem;
+        margin-bottom: 0;
+    }
+
+    .swb-panel > .swb-quote {
+        flex: 1 1 18rem;
+        margin-bottom: 0;
+    }
+
+    .swb-panel > .swb-help,
+    .swb-panel > .swb-panel-actions,
+    .swb-panel > .swb-embed-note {
+        flex: 1 1 100%;
+    }
+}
+
+/* ── Barra dei mesi ──────────────────────────────────────────── */
+
+.swb-embed .swb-cal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.swb-embed .swb-cal-title {
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.swb-embed .swb-cal-nav {
+    /* 44 px: sotto questa soglia gli errori di tocco aumentano. */
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid #dfe4e9;
+    border-radius: 6px;
+    background: #fff;
+    color: #1f2933;
+    font: inherit;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.swb-embed .swb-cal-nav:hover:not(:disabled) {
+    background: #f4f6f8;
+}
+
+.swb-embed .swb-cal-nav:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* ── Griglia ─────────────────────────────────────────────────── */
+
+/* Il numero di colonne arriva dal pannello, non da un punto di
+   rottura scritto qui: --swb-cols e' impostata dal JavaScript. */
+.swb-cal-months {
+    display: grid;
+    grid-template-columns: repeat(var(--swb-cols, 1), minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.swb-month {
+    min-width: 0;
+}
+
+/* Sotto i 48rem si torna a una colonna qualunque sia la
+   configurazione: due mesi affiancati su un telefono darebbero celle
+   sotto la dimensione minima toccabile. */
+@media (max-width: 47.99rem) {
+    .swb-cal-months {
+        grid-template-columns: repeat(var(--swb-cols-mobile, 1), minmax(0, 1fr));
+    }
+}
+
+.swb-month-name {
+    margin: 0 0 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: #647382;
+}
+
+.swb-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.swb-dow {
+    padding: 0.3rem 0;
+    text-align: center;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #647382;
+}
+
+/* ── Celle ───────────────────────────────────────────────────── */
+
+.swb-embed .swb-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Quadrata a qualunque larghezza, senza calcoli in JavaScript. */
+    aspect-ratio: 1 / 1;
+    min-height: 40px;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: #eef7f0;
+    color: #1f2933;
+    font: inherit;
+    line-height: 1.1;
+    cursor: pointer;
+}
+
+.swb-cell-day {
+    font-size: 0.9rem;
+}
+
+.swb-cell-price {
+    font-size: 0.65rem;
+    color: #647382;
+}
+
+.swb-embed .swb-cell.is-empty {
+    background: none;
+    border: 0;
+    cursor: default;
+}
+
+.swb-embed .swb-cell:hover:not(:disabled) {
+    border-color: #2a6f9e;
+}
+
+.swb-embed .swb-cell:disabled {
+    cursor: default;
+}
+
+.swb-embed .swb-cell.is-busy,
+.swb-embed .swb-cell.is-past,
+.swb-embed .swb-cell.is-closed {
+    background: #f4f6f8;
+    color: #aab4bf;
+    text-decoration: line-through;
+}
+
+.swb-embed .swb-cell.is-past .swb-cell-price,
+.swb-embed .swb-cell.is-closed .swb-cell-price,
+.swb-embed .swb-cell.is-busy .swb-cell-price {
+    display: none;
+}
+
+/* Solo partenza: la notte e' occupata, il giorno resta utile a chi
+   e' arrivato prima. Mezza cella lo dice senza bisogno di testo. */
+.swb-embed .swb-cell.is-checkout {
+    background: linear-gradient(135deg, #eef7f0 0 50%, #f4f6f8 50% 100%);
+    color: #647382;
+}
+
+.swb-embed .swb-cell.is-checkin,
+.swb-embed .swb-cell.is-checkout-sel {
+    background: #2a6f9e;
+    border-color: #2a6f9e;
+    color: #fff;
+    font-weight: 700;
+}
+
+.swb-embed .swb-cell.is-checkin .swb-cell-price,
+.swb-embed .swb-cell.is-checkout-sel .swb-cell-price {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.swb-embed .swb-cell.is-inrange {
+    background: #d6e6f2;
+}
+
+/* ── Legenda ─────────────────────────────────────────────────── */
+
+.swb-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8rem;
+    color: #647382;
+}
+
+.swb-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.swb-legend-box {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 3px;
+    background: #eef7f0;
+}
+
+.swb-legend-box.is-busy {
+    background: #f4f6f8;
+}
+
+.swb-legend-box.is-checkout {
+    background: linear-gradient(135deg, #eef7f0 0 50%, #f4f6f8 50% 100%);
+}
+
+/* ── Pannello ────────────────────────────────────────────────── */
+
+.swb-dates {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.swb-date {
+    flex: 1;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid #dfe4e9;
+    border-radius: 6px;
+    background: #f9fafb;
+}
+
+.swb-date-label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #647382;
+}
+
+.swb-date-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.swb-help {
+    margin: 0 0 0.75rem;
+    font-size: 0.88rem;
+    color: #647382;
+}
+
+.swb-embed .swb-reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #2a6f9e;
+    font: inherit;
+    font-size: 0.88rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ── Preventivo ──────────────────────────────────────────────── */
+
+.swb-quote {
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.75rem;
+    background: #f9fafb;
+    border: 1px solid #dfe4e9;
+    border-radius: 6px;
+}
+
+.swb-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+}
+
+.swb-row-value {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.swb-row-small {
+    font-size: 0.85rem;
+    color: #647382;
+}
+
+.swb-row-total {
+    margin-top: 0.35rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #dfe4e9;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.swb-detail {
+    margin: 0.35rem 0;
+    font-size: 0.85rem;
+}
+
+.swb-detail summary {
+    cursor: pointer;
+    color: #2a6f9e;
+}
+
+.swb-quote-error p {
+    margin: 0 0 0.4rem;
+    color: #b3261e;
+    font-size: 0.9rem;
+}
+
+.swb-quote-error p:last-child {
+    margin-bottom: 0;
+}
+
+.swb-loading {
+    margin: 0;
+    padding: 1rem 0;
+    color: #647382;
+    font-size: 0.9rem;
+}
+
+.swb-error-box {
+    padding: 0.9rem 1rem;
+    background: #fdecea;
+    border-left: 4px solid #b3261e;
+    border-radius: 6px;
+    color: #b3261e;
+    font-size: 0.9rem;
+}
+
+/* ── Schermi stretti ─────────────────────────────────────────── */
+
+
+
+/* ── Movimento ridotto ───────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    .swb-embed * {
+        transition: none !important;
+    }
+}
+
+/* ==============================================================
+   Modulo di prenotazione
+   ============================================================== */
+
+.swb-embed .swb-book {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #1e6b46;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.swb-embed .swb-book:hover:not(:disabled) {
+    background: #175537;
+}
+
+.swb-embed .swb-book:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.swb-form-wrap {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #dfe4e9;
+}
+
+.swb-form-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+}
+
+.swb-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.75rem;
+}
+
+.swb-f {
+    display: block;
+    min-width: 0;
+}
+
+.swb-f-full {
+    grid-column: 1 / -1;
+}
+
+.swb-f-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #647382;
+}
+
+.swb-embed .swb-f-input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid #dfe4e9;
+    border-radius: 6px;
+    background: #fff;
+    color: #1f2933;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.swb-embed .swb-f-input:focus {
+    outline: 2px solid #2a6f9e;
+    outline-offset: 1px;
+    border-color: #2a6f9e;
+}
+
+.swb-embed .swb-f-area {
+    min-height: 4.5rem;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Trappola antirobot: fuori dallo schermo, non display:none, che
+   alcuni programmi automatici riconoscono e saltano. */
+.swb-trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.swb-form-note {
+    margin: 0.9rem 0 0;
+    font-size: 0.85rem;
+    color: #647382;
+}
+
+.swb-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.swb-form-actions .swb-book {
+    width: auto;
+    min-width: 12rem;
+}
+
+.swb-form-errors {
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    background: #fdecea;
+    border-left: 4px solid #b3261e;
+    border-radius: 6px;
+}
+
+.swb-form-errors p {
+    margin: 0 0 0.35rem;
+    color: #b3261e;
+    font-size: 0.9rem;
+}
+
+.swb-form-errors p:last-child {
+    margin-bottom: 0;
+}
+
+/* ── Conferma ────────────────────────────────────────────────── */
+
+.swb-done {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: #e7f5ed;
+    border: 1px solid #1e6b46;
+    border-radius: 8px;
+    text-align: center;
+    color: #1e6b46;
+}
+
+.swb-done-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.swb-done-code {
+    margin: 0 0 0.75rem;
+    font: 700 1.5rem/1.2 ui-monospace, "SFMono-Regular", Consolas, monospace;
+    letter-spacing: 0.05em;
+}
+
+.swb-done p {
+    margin: 0 0 0.5rem;
+}
+
+.swb-done-sum {
+    margin: 0.75rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(30, 107, 70, 0.3);
+    font-size: 0.9rem;
+}
+
+/* ── Pagamento in linea ──────────────────────────────────────── */
+
+.swb-pay {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background: #f9fafb;
+    border: 1px solid #dfe4e9;
+    border-radius: 8px;
+}
+
+.swb-pay-intro {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+}
+
+.swb-pay-buttons {
+    /* I pulsanti PayPal arrivano in un iframe di larghezza propria:
+       il contenitore la limita per non allargare l'embed. */
+    max-width: 24rem;
+    margin: 0 auto;
+}
